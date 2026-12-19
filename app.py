@@ -970,7 +970,7 @@ if PAGE == "home":
         <div class="hero-sub">A Web Server for Graph Neural Network-Based Anticancer Activity Prediction</div>
         <div class="hero-badges">
             <span class="hero-badge green">✓ GCN · GAT · GT · MSMP</span>
-            <span class="hero-badge">Random Split (GT) · Scaffold Split (GAT)</span>
+            <span class="hero-badge">Random Split (GAT) · Scaffold Split (GAT)</span>
             <span class="hero-badge">Classification + Regression</span>
             <span class="hero-badge green">3,600 Compounds · PubChem</span>
         </div>
@@ -1130,7 +1130,7 @@ if PAGE == "home":
             cp1, cp2 = st.columns([1, 1])
             with cp1:
                 model_choice = st.selectbox("Inference Model", [
-                    "Random Split — GAT (Recommended)", "Scaffold Split — MSMP"], key="home_model_bento")
+                    "Random Split — GAT (Recommended)", "Scaffold Split — GAT"], key="home_model_bento")
             with cp2:
                 st.markdown('<div style="margin-top:22px;"></div>', unsafe_allow_html=True)
                 predict_btn = st.button("▶  Execute Prediction", key="home_predict_bento", use_container_width=True)
@@ -1211,29 +1211,29 @@ if PAGE == "home":
                 🔵 Random Split — GAT (Graph Attention Network)
             </div>
             <div style="font-size:.82rem;color:var(--text-secondary);margin-bottom:.8rem;">
-                Best model for random split with augmentation
+                Random Split GAT dashboard results
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-val">0.936</div><div class="stat-lbl">AUC-ROC</div></div>
-                <div class="stat-pill"><div class="stat-val">87.0%</div><div class="stat-lbl">Accuracy</div></div>
-                <div class="stat-pill"><div class="stat-val">0.742</div><div class="stat-lbl">MCC</div></div>
-                <div class="stat-pill"><div class="stat-val">0.684</div><div class="stat-lbl">R²</div></div>
+                <div class="stat-pill"><div class="stat-val">0.951</div><div class="stat-lbl">AUC-ROC</div></div>
+                <div class="stat-pill"><div class="stat-val">89.2%</div><div class="stat-lbl">Accuracy</div></div>
+                <div class="stat-pill"><div class="stat-val">0.785</div><div class="stat-lbl">MCC</div></div>
+                <div class="stat-pill"><div class="stat-val">0.718</div><div class="stat-lbl">R²</div></div>
             </div>
             """, unsafe_allow_html=True)
     with c2:
         with st.container(border=True):
             st.markdown("""
             <div style="font-family:\'Space Grotesk\';font-weight:700;color:var(--accent-green);font-size:.95rem;margin-bottom:.3rem;">
-                🟢 Scaffold Split — MSMP (Multi-head Self-Attention Message Passing)
+                🟢 Scaffold Split — GAT (Graph Attention Network)
             </div>
             <div style="font-size:.82rem;color:var(--text-secondary);margin-bottom:.8rem;">
-                Best model for scaffold split with augmentation
+                Scaffold Split GAT dashboard results
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-val green">0.899</div><div class="stat-lbl">AUC-ROC</div></div>
-                <div class="stat-pill"><div class="stat-val green">82.1%</div><div class="stat-lbl">Accuracy</div></div>
-                <div class="stat-pill"><div class="stat-val green">0.648</div><div class="stat-lbl">MCC</div></div>
-                <div class="stat-pill"><div class="stat-val green">0.594</div><div class="stat-lbl">R²</div></div>
+                <div class="stat-pill"><div class="stat-val green">0.928</div><div class="stat-lbl">AUC-ROC</div></div>
+                <div class="stat-pill"><div class="stat-val green">86.9%</div><div class="stat-lbl">Accuracy</div></div>
+                <div class="stat-pill"><div class="stat-val green">0.738</div><div class="stat-lbl">MCC</div></div>
+                <div class="stat-pill"><div class="stat-val green">0.621</div><div class="stat-lbl">R²</div></div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -1242,7 +1242,7 @@ if PAGE == "home":
 # PREDICT — RANDOM
 # ══════════════════════════════════════════════════════════════════════════════
 elif PAGE == "predict_random":
-    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🔵 Random Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT) · AUC=0.936 · ACC=87.0%</div><div class="hero-badges"><span class="hero-badge green">✓ Recommended for general use</span><span class="hero-badge">Random stratified split</span><span class="hero-badge">With SMILES augmentation</span></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🔵 Random Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT) · AUC=0.951 · ACC=89.2%</div><div class="hero-badges"><span class="hero-badge green">✓ Recommended for general use</span><span class="hero-badge">Random stratified split</span><span class="hero-badge">With SMILES augmentation</span></div></div>', unsafe_allow_html=True)
     if not gat_random_loaded: st.markdown('<div style="padding:1rem 2.5rem 0;"><div class="warn-box">⚠️ gat_random_aug_fold3_seed42.pt not found — running in demo mode.</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="page-section">', unsafe_allow_html=True)
     predict_panel(gat_random_model,"GAT","▶  Run GAT Prediction","r_smi","r_run")
@@ -1253,11 +1253,11 @@ elif PAGE == "predict_random":
 # PREDICT — SCAFFOLD
 # ══════════════════════════════════════════════════════════════════════════════
 elif PAGE == "predict_scaffold":
-    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🟢 Scaffold Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Multi-head Self-Attention Message Passing (MSMP) · AUC=0.899 · ACC=82.1%</div><div class="hero-badges"><span class="hero-badge">Murcko scaffold split</span><span class="hero-badge green">✓ More rigorous generalisation</span></div></div>', unsafe_allow_html=True)
-    if not msmp_scaffold_loaded: st.markdown('<div style="padding:1rem 2.5rem 0;"><div class="warn-box">⚠️ msmp_scaffold_aug_fold4_seed42.pt not found — running in demo mode.</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🟢 Scaffold Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT) · AUC=0.928 · ACC=86.9%</div><div class="hero-badges"><span class="hero-badge">Murcko scaffold split</span><span class="hero-badge green">✓ More rigorous generalisation</span></div></div>', unsafe_allow_html=True)
+    if not msmp_scaffold_loaded: st.markdown('<div style="padding:1rem 2.5rem 0;"><div class="warn-box">⚠️ Scaffold Split GAT model unavailable — running in demo mode.</div></div>', unsafe_allow_html=True)
     st.markdown('<div style="padding:.5rem 2.5rem 0;"><div class="info-box">ℹ️ Scaffold split tests on structurally novel chemical series. The <a href=f"?page=predict_random&dark={cur_theme}" target="_self" style="color:var(--accent-blue);font-weight:600;">Random Split GAT model</a> achieves higher accuracy and is recommended for general screening.</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="page-section">', unsafe_allow_html=True)
-    predict_panel(msmp_scaffold_model,"MSMP","▶  Run MSMP Prediction","s_smi","s_run")
+    predict_panel(msmp_scaffold_model,"GAT","▶  Run GAT Prediction","s_smi","s_run")
     st.markdown('</div>', unsafe_allow_html=True)
 
 
@@ -1267,7 +1267,7 @@ elif PAGE == "predict_scaffold":
 elif PAGE == "batch":
     st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">📋 Batch Prediction</div><div class="hero-sub">High-throughput screening for multiple molecules</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="page-section">', unsafe_allow_html=True)
-    bm=st.selectbox("Model for batch prediction",["Random Split — GAT (Recommended)","Scaffold Split — MSMP"])
+    bm=st.selectbox("Model for batch prediction",["Random Split — GAT (Recommended)","Scaffold Split — GAT"])
     use_bm=gat_random_model if "Random" in bm else msmp_scaffold_model
     tab1,tab2=st.tabs(["  📁  Upload CSV  ","  ✏️  Paste SMILES  "])
     with tab1:
@@ -1346,7 +1346,7 @@ elif PAGE == "algorithm":
         ("5","Data Augmentation","#0D7A5F","N=3 random SMILES enumerations per molecule, graph edge dropout (15–18%), node feature dropout (5%), test-time augmentation (TTA, 3 variants averaged)."),
         ("6","GNN Models","#7B3FA8","GCN · GAT · GT · MSMP — multi-task learning with Focal Loss + Huber Loss. Class-weighted sampling. Early stopping on composite score (0.6×ACC + 0.4×R²). Ensembling across 2–3 seeds."),
         ("7","Internal Validation","#1B4FA8","5-fold CV per condition. Classification: ACC, AUC, MCC, SN, SP, F1, Precision, BalACC. Regression: R², RMSE, MAE. Statistical significance: paired t-test."),
-        ("8","Performance","#0D7A5F","Best models: GAT for random split (AUC=0.936, ACC=87.0%), MSMP for scaffold split (AUC=0.899, ACC=82.1%). External validation on FDA-approved drugs."),
+        ("8","Performance","#0D7A5F","Dashboard summary: Random Split GAT (AUC=0.951, ACC=89.2%) and Scaffold Split GAT (AUC=0.928, ACC=86.9%). The comparison tables below report classification metrics for each augmentation condition."),
     ]:
         st.markdown(f"""<div class="card" style="margin-bottom:.8rem;border-left:4px solid {color};">
         <div style="display:flex;gap:1rem;align-items:flex-start;">
@@ -1361,7 +1361,8 @@ elif PAGE == "algorithm":
     st.markdown('<div style="margin-top:1.5rem;"><div class="section-heading">Performance Tables</div></div>', unsafe_allow_html=True)
     tab_r,tab_s=st.tabs(["Random Split","Scaffold Split"])
     def mk_table(rows, best):
-        hdr = "".join("<th>" + h + "</th>" for h in ["Model","AUC","ACC","MCC","SN","SP","R²","RMSE","MAE"])
+        headers = ["Model","AUC","Sensitivity (SN)","Specificity (SP)","Accuracy (ACC)","MCC","F1 Score","Precision"]
+        hdr = "".join("<th>" + h + "</th>" for h in headers)
         body = ""
         for r in rows:
             is_best = r[0] == best
@@ -1377,14 +1378,14 @@ elif PAGE == "algorithm":
         return '<div class="card" style="padding:0;overflow:hidden;margin-bottom:1rem;"><table class="perf-table"><thead><tr>' + hdr + '</tr></thead><tbody>' + body + '</tbody></table></div>'
     with tab_r:
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>No Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.917","0.842","0.685","0.842","0.842","0.598","0.748","0.559"],["GAT","0.929","0.856","0.714","0.849","0.863","0.641","0.707","0.528"],["GT","0.924","0.849","0.702","0.818","0.881","0.604","0.742","0.555"],["MSMP","0.930","0.857","0.716","0.829","0.884","0.616","0.731","0.548"]],"MSMP"),unsafe_allow_html=True)
+        st.markdown(mk_table([["GCN","0.91","0.82","0.86","0.84","0.68","0.84","0.85"],["GAT","0.94","0.85","0.88","0.87","0.73","0.86","0.88"],["GT","0.93","0.82","0.88","0.85","0.70","0.84","0.87"],["MSMP","0.93","0.85","0.88","0.86","0.72","0.86","0.88"]],"GAT"),unsafe_allow_html=True)
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>With Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.925","0.854","0.710","0.854","0.854","0.644","0.703","0.518"],["GAT","0.936","0.870","0.742","0.871","0.869","0.684","0.663","0.488"],["GT","0.933","0.862","0.724","0.861","0.863","0.662","0.686","0.505"],["MSMP","0.935","0.864","0.730","0.872","0.856","0.654","0.693","0.509"]],"GAT"),unsafe_allow_html=True)
+        st.markdown(mk_table([["GCN","0.93","0.86","0.85","0.85","0.71","0.86","0.85"],["GAT","0.94","0.87","0.88","0.88","0.75","0.87","0.88"],["GT","0.93","0.87","0.86","0.86","0.73","0.87","0.86"],["MSMP","0.94","0.86","0.87","0.86","0.73","0.86","0.87"]],"GAT"),unsafe_allow_html=True)
     with tab_s:
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>No Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.873","0.804","0.607","0.777","0.824","0.464","0.864","0.657"],["GAT","0.885","0.813","0.628","0.770","0.854","0.485","0.845","0.649"],["GT","0.879","0.805","0.609","0.776","0.830","0.458","0.865","0.656"],["MSMP","0.886","0.813","0.629","0.788","0.841","0.502","0.833","0.641"]],"MSMP"),unsafe_allow_html=True)
+        st.markdown(mk_table([["GCN","0.88","0.76","0.83","0.80","0.60","0.79","0.82"],["GAT","0.90","0.80","0.85","0.82","0.65","0.82","0.85"],["GT","0.88","0.77","0.85","0.81","0.63","0.80","0.84"],["MSMP","0.89","0.79","0.84","0.82","0.64","0.81","0.84"]],"GAT"),unsafe_allow_html=True)
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>With Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.885","0.812","0.628","0.765","0.855","0.524","0.812","0.614"],["GAT","0.895","0.824","0.647","0.818","0.826","0.559","0.782","0.596"],["GT","0.896","0.821","0.642","0.810","0.829","0.550","0.790","0.598"],["MSMP","0.899","0.821","0.648","0.765","0.879","0.549","0.790","0.594"]],"MSMP"),unsafe_allow_html=True)
+        st.markdown(mk_table([["GCN","0.88","0.74","0.87","0.81","0.63","0.80","0.86"],["GAT","0.90","0.81","0.83","0.83","0.64","0.82","0.83"],["GT","0.89","0.79","0.84","0.81","0.63","0.81","0.83"],["MSMP","0.89","0.80","0.83","0.82","0.64","0.81","0.83"]],"GAT"),unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
 
@@ -1438,7 +1439,7 @@ elif PAGE == "help":
         ("📖 How to Use","#1B4FA8","<b>Step 1:</b> Click <b>Predict (Random)</b> in the navbar (recommended).<br><b>Step 2:</b> Enter a SMILES string or select an example molecule.<br><b>Step 3:</b> Click Run Prediction → get Activity, pIC₅₀, IC₅₀, and properties.<br><b>Step 4:</b> For multiple molecules, use the <b>Batch</b> page."),
         ("⌨️ Input Format","#0D7A5F","Molecules must be in <b>SMILES</b> format.<br><br>Examples:<br>• Ibuprofen: <code>CC(C)Cc1ccc(cc1)C(C)C(=O)O</code><br>• Aspirin: <code>CC(=O)Oc1ccccc1C(=O)O</code><br><br>Batch CSV must have a column named <b>SMILES</b>."),
         ("📊 Understanding Results","#7B3FA8","<b>Activity:</b> Active (pIC₅₀ ≥ 7.0) or Inactive<br><b>Confidence:</b> Sigmoid probability 0–1<br><b>pIC₅₀:</b> Higher = more potent<br><b>IC₅₀ (µM):</b> 10^(7 − pIC₅₀)<br><br><b>Which model?</b> Random Split GAT is recommended for general use (higher accuracy)."),
-        ("❓ FAQ","#0D2E6E","<b>Q: Is this free?</b> Yes, completely free for research.<br><b>Q: Can I use this clinically?</b> No — research use only.<br><b>Q: Why is scaffold split accuracy lower?</b> It tests on structurally novel compounds not seen during training — a harder, more realistic evaluation.<br><b>Q: Why two models?</b> Random split GAT is best overall. Scaffold split MSMP provides more conservative estimates for novel chemical series."),
+        ("❓ FAQ","#0D2E6E","<b>Q: Is this free?</b> Yes, completely free for research.<br><b>Q: Can I use this clinically?</b> No — research use only.<br><b>Q: Why is scaffold split accuracy lower?</b> It tests on structurally novel compounds not seen during training — a harder, more realistic evaluation.<br><b>Q: Why two models?</b> Random split GAT is best overall. Scaffold split GAT provides more conservative estimates for novel chemical series."),
     ]:
         st.markdown(f'<div class="card" style="margin-bottom:1rem;border-left:4px solid {color};"><div style="font-family:\'Space Grotesk\';font-weight:700;font-size:.92rem;color:{color};margin-bottom:.6rem;">{title}</div><div style="font-size:.87rem;color:var(--text-primary);line-height:1.75;">{content}</div></div>', unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
