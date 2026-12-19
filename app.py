@@ -20,6 +20,58 @@ st.set_page_config(page_title="GraphACSM-Net", page_icon="🧬",
 params   = st.query_params
 PAGE     = params.get("page", "home")
 
+PERFORMANCE_TABLE_HEADERS = [
+    "Model", "AUC", "Sensitivity (SN)", "Specificity (SP)",
+    "Accuracy (ACC)", "MCC", "F1 Score", "Precision",
+]
+PERFORMANCE_RESULTS = {
+    ("Random Split", "Without Augmentation"): [
+        ["GCN", "0.91", "0.82", "0.86", "0.84", "0.68", "0.84", "0.85"],
+        ["GAT", "0.94", "0.85", "0.88", "0.87", "0.73", "0.86", "0.88"],
+        ["GT", "0.93", "0.82", "0.88", "0.85", "0.70", "0.84", "0.87"],
+        ["MSMP", "0.93", "0.85", "0.88", "0.86", "0.72", "0.86", "0.88"],
+    ],
+    ("Random Split", "With Augmentation"): [
+        ["GCN", "0.93", "0.86", "0.85", "0.85", "0.71", "0.86", "0.85"],
+        ["GAT", "0.94", "0.87", "0.88", "0.88", "0.75", "0.87", "0.88"],
+        ["GT", "0.93", "0.87", "0.86", "0.86", "0.73", "0.87", "0.86"],
+        ["MSMP", "0.94", "0.86", "0.87", "0.86", "0.73", "0.86", "0.87"],
+    ],
+    ("Scaffold Split", "Without Augmentation"): [
+        ["GCN", "0.88", "0.76", "0.83", "0.80", "0.60", "0.79", "0.82"],
+        ["GAT", "0.90", "0.80", "0.85", "0.82", "0.65", "0.82", "0.85"],
+        ["GT", "0.88", "0.77", "0.85", "0.81", "0.63", "0.80", "0.84"],
+        ["MSMP", "0.89", "0.79", "0.84", "0.82", "0.64", "0.81", "0.84"],
+    ],
+    ("Scaffold Split", "With Augmentation"): [
+        ["GCN", "0.88", "0.74", "0.87", "0.81", "0.63", "0.80", "0.86"],
+        ["GAT", "0.90", "0.81", "0.83", "0.83", "0.64", "0.82", "0.83"],
+        ["GT", "0.89", "0.79", "0.84", "0.81", "0.63", "0.81", "0.83"],
+        ["MSMP", "0.89", "0.80", "0.83", "0.82", "0.64", "0.81", "0.83"],
+    ],
+}
+
+def performance_table_html(rows, best="GAT"):
+    header = "".join(f"<th>{label}</th>" for label in PERFORMANCE_TABLE_HEADERS)
+    body = ""
+    for row in rows:
+        is_best = row[0] == best
+        model = row[0] + (" ★" if is_best else "")
+        model_cell = f'<td class="model-col">{model}</td>'
+        metric_cells = "".join(
+            f'<td class="best">{value}</td>' if is_best else f"<td>{value}</td>"
+            for value in row[1:]
+        )
+        body += f"<tr>{model_cell}{metric_cells}</tr>"
+    return (
+        '<div class="card" style="padding:0;overflow:hidden;margin-bottom:1rem;">'
+        '<table class="perf-table"><thead><tr>'
+        + header
+        + "</tr></thead><tbody>"
+        + body
+        + "</tbody></table></div>"
+    )
+
 # ── CSS ───────────────────────────────────────────────────────────────────────
 # ── Toggle Switch ─────────────────────────────────────────────────────────────
 # ── Persisted Theme Logic via URL Params ───────────────────────────────────────
@@ -1211,13 +1263,12 @@ if PAGE == "home":
                 🔵 Random Split — GAT (Graph Attention Network)
             </div>
             <div style="font-size:.82rem;color:var(--text-secondary);margin-bottom:.8rem;">
-                Random Split GAT dashboard results
+                Best model for random split with augmentation
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-val">0.951</div><div class="stat-lbl">AUC-ROC</div></div>
-                <div class="stat-pill"><div class="stat-val">89.2%</div><div class="stat-lbl">Accuracy</div></div>
-                <div class="stat-pill"><div class="stat-val">0.785</div><div class="stat-lbl">MCC</div></div>
-                <div class="stat-pill"><div class="stat-val">0.718</div><div class="stat-lbl">R²</div></div>
+                <div class="stat-pill"><div class="stat-val">0.94</div><div class="stat-lbl">AUC-ROC</div></div>
+                <div class="stat-pill"><div class="stat-val">88%</div><div class="stat-lbl">Accuracy</div></div>
+                <div class="stat-pill"><div class="stat-val">0.75</div><div class="stat-lbl">MCC</div></div>
             </div>
             """, unsafe_allow_html=True)
     with c2:
@@ -1227,13 +1278,12 @@ if PAGE == "home":
                 🟢 Scaffold Split — GAT (Graph Attention Network)
             </div>
             <div style="font-size:.82rem;color:var(--text-secondary);margin-bottom:.8rem;">
-                Scaffold Split GAT dashboard results
+                Best model for scaffold split with augmentation
             </div>
             <div class="stat-grid">
-                <div class="stat-pill"><div class="stat-val green">0.928</div><div class="stat-lbl">AUC-ROC</div></div>
-                <div class="stat-pill"><div class="stat-val green">86.9%</div><div class="stat-lbl">Accuracy</div></div>
-                <div class="stat-pill"><div class="stat-val green">0.738</div><div class="stat-lbl">MCC</div></div>
-                <div class="stat-pill"><div class="stat-val green">0.621</div><div class="stat-lbl">R²</div></div>
+                <div class="stat-pill"><div class="stat-val green">0.90</div><div class="stat-lbl">AUC-ROC</div></div>
+                <div class="stat-pill"><div class="stat-val green">83%</div><div class="stat-lbl">Accuracy</div></div>
+                <div class="stat-pill"><div class="stat-val green">0.64</div><div class="stat-lbl">MCC</div></div>
             </div>
             """, unsafe_allow_html=True)
 
@@ -1242,7 +1292,7 @@ if PAGE == "home":
 # PREDICT — RANDOM
 # ══════════════════════════════════════════════════════════════════════════════
 elif PAGE == "predict_random":
-    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🔵 Random Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT) · AUC=0.951 · ACC=89.2%</div><div class="hero-badges"><span class="hero-badge green">✓ Recommended for general use</span><span class="hero-badge">Random stratified split</span><span class="hero-badge">With SMILES augmentation</span></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🔵 Random Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT)</div><div class="hero-badges"><span class="hero-badge green">✓ Recommended for general use</span><span class="hero-badge">Random stratified split</span><span class="hero-badge">With SMILES augmentation</span></div></div>', unsafe_allow_html=True)
     if not gat_random_loaded: st.markdown('<div style="padding:1rem 2.5rem 0;"><div class="warn-box">⚠️ gat_random_aug_fold3_seed42.pt not found — running in demo mode.</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="page-section">', unsafe_allow_html=True)
     predict_panel(gat_random_model,"GAT","▶  Run GAT Prediction","r_smi","r_run")
@@ -1253,7 +1303,7 @@ elif PAGE == "predict_random":
 # PREDICT — SCAFFOLD
 # ══════════════════════════════════════════════════════════════════════════════
 elif PAGE == "predict_scaffold":
-    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🟢 Scaffold Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT) · AUC=0.928 · ACC=86.9%</div><div class="hero-badges"><span class="hero-badge">Murcko scaffold split</span><span class="hero-badge green">✓ More rigorous generalisation</span></div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="hero-banner" style="padding:1.5rem 3rem;"><div class="hero-title" style="font-size:1.8rem;">🟢 Scaffold Split Prediction</div><div class="hero-sub" style="margin-bottom:.5rem;">Best Model: Graph Attention Network (GAT)</div><div class="hero-badges"><span class="hero-badge">Murcko scaffold split</span><span class="hero-badge green">✓ More rigorous generalisation</span></div></div>', unsafe_allow_html=True)
     if not msmp_scaffold_loaded: st.markdown('<div style="padding:1rem 2.5rem 0;"><div class="warn-box">⚠️ Scaffold Split GAT model unavailable — running in demo mode.</div></div>', unsafe_allow_html=True)
     st.markdown('<div style="padding:.5rem 2.5rem 0;"><div class="info-box">ℹ️ Scaffold split tests on structurally novel chemical series. The <a href=f"?page=predict_random&dark={cur_theme}" target="_self" style="color:var(--accent-blue);font-weight:600;">Random Split GAT model</a> achieves higher accuracy and is recommended for general screening.</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="page-section">', unsafe_allow_html=True)
@@ -1360,32 +1410,16 @@ elif PAGE == "algorithm":
     # performance table
     st.markdown('<div style="margin-top:1.5rem;"><div class="section-heading">Performance Tables</div></div>', unsafe_allow_html=True)
     tab_r,tab_s=st.tabs(["Random Split","Scaffold Split"])
-    def mk_table(rows, best):
-        headers = ["Model","AUC","Sensitivity (SN)","Specificity (SP)","Accuracy (ACC)","MCC","F1 Score","Precision"]
-        hdr = "".join("<th>" + h + "</th>" for h in headers)
-        body = ""
-        for r in rows:
-            is_best = r[0] == best
-            star = " ★" if is_best else ""
-            model_cell = '<td class="model-col">' + r[0] + star + "</td>"
-            data_cells = ""
-            for i, v in enumerate(r[1:]):
-                if is_best:
-                    data_cells += '<td class="best">' + v + "</td>"
-                else:
-                    data_cells += "<td>" + v + "</td>"
-            body += "<tr>" + model_cell + data_cells + "</tr>"
-        return '<div class="card" style="padding:0;overflow:hidden;margin-bottom:1rem;"><table class="perf-table"><thead><tr>' + hdr + '</tr></thead><tbody>' + body + '</tbody></table></div>'
     with tab_r:
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>No Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.91","0.82","0.86","0.84","0.68","0.84","0.85"],["GAT","0.94","0.85","0.88","0.87","0.73","0.86","0.88"],["GT","0.93","0.82","0.88","0.85","0.70","0.84","0.87"],["MSMP","0.93","0.85","0.88","0.86","0.72","0.86","0.88"]],"GAT"),unsafe_allow_html=True)
+        st.markdown(performance_table_html(PERFORMANCE_RESULTS[("Random Split", "Without Augmentation")]),unsafe_allow_html=True)
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>With Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.93","0.86","0.85","0.85","0.71","0.86","0.85"],["GAT","0.94","0.87","0.88","0.88","0.75","0.87","0.88"],["GT","0.93","0.87","0.86","0.86","0.73","0.87","0.86"],["MSMP","0.94","0.86","0.87","0.86","0.73","0.86","0.87"]],"GAT"),unsafe_allow_html=True)
+        st.markdown(performance_table_html(PERFORMANCE_RESULTS[("Random Split", "With Augmentation")]),unsafe_allow_html=True)
     with tab_s:
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>No Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.88","0.76","0.83","0.80","0.60","0.79","0.82"],["GAT","0.90","0.80","0.85","0.82","0.65","0.82","0.85"],["GT","0.88","0.77","0.85","0.81","0.63","0.80","0.84"],["MSMP","0.89","0.79","0.84","0.82","0.64","0.81","0.84"]],"GAT"),unsafe_allow_html=True)
+        st.markdown(performance_table_html(PERFORMANCE_RESULTS[("Scaffold Split", "Without Augmentation")]),unsafe_allow_html=True)
         st.markdown("<b style='font-size:.82rem;color:#6B7A99;'>With Augmentation</b>",unsafe_allow_html=True)
-        st.markdown(mk_table([["GCN","0.88","0.74","0.87","0.81","0.63","0.80","0.86"],["GAT","0.90","0.81","0.83","0.83","0.64","0.82","0.83"],["GT","0.89","0.79","0.84","0.81","0.63","0.81","0.83"],["MSMP","0.89","0.80","0.83","0.82","0.64","0.81","0.83"]],"GAT"),unsafe_allow_html=True)
+        st.markdown(performance_table_html(PERFORMANCE_RESULTS[("Scaffold Split", "With Augmentation")]),unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
 
