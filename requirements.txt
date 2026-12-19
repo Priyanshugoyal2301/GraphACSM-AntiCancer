@@ -1,6 +1,7 @@
 streamlit>=1.32.0
-torch>=2.1.0
-torch_geometric>=2.4.0
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torch-geometric==2.7.0
 rdkit>=2023.9.1
 pandas>=2.0.0
 numpy>=1.24.0
